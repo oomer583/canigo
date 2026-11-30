@@ -47,6 +47,9 @@ button, .button {
 .answer.no { background: #f8e1df; } .answer.no .dot { background: var(--no); }
 .answer.unknown { background: #eef0f2; } .answer.unknown .dot { background: var(--unknown); }
 .detail { font-size: 16px; margin: 0 0 8px; line-height: 1.45; }
+.evidence { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin: 0 0 10px; }
+.evidence.measured { background: #e3f3ea; color: #0f5132; }
+.evidence.tagged { background: #fbf0d6; color: #8a5d00; }
 .conflict { font-size: 15px; color: #8a5d00; margin: 0 0 8px; }
 .sources { list-style: none; margin: 8px 0 16px; padding: 0; font-size: 14px; }
 .sources li { padding: 4px 0; display: flex; align-items: center; gap: 6px; }
@@ -54,7 +57,7 @@ button, .button {
 .dot { border-radius: 50%; display: inline-block; flex: none; }
 .actions { display: grid; gap: 12px; }
 .ask { border: 1px solid #e4e1d8; border-radius: 12px; padding: 12px 14px; }
-.ask summary { font-weight: 700; cursor: pointer; padding: 12px 0; min-height: 44px; box-sizing: border-box; }
+.ask summary { font-weight: 600; cursor: pointer; padding: 12px 0; min-height: 44px; box-sizing: border-box; color: var(--brand); text-decoration: underline; }
 .question { background: var(--paper); border-radius: 10px; padding: 12px; line-height: 1.45; font-size: 15px; }
 .ask-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 

@@ -208,6 +208,8 @@ function Answer({ place, profile, photo, city, onAdded, onWrong, onOpen }) {
         <span className="dot" aria-hidden="true" />
         <strong>{t(v.title)}</strong>
       </div>
+      {v.evidence === 'measured' && <p className="evidence measured">{t('Measured: a door width or step count is on record.')}</p>}
+      {v.evidence === 'tagged' && <p className="evidence tagged">{t('Not measured: a yes/no tag only.')}</p>}
       {v.reasons.map((r) => (
         <p key={r.key} className="detail">{t(r.key, r.vars?.source ? { ...r.vars, source: t(r.vars.source) } : r.vars)}</p>
       ))}
@@ -282,8 +284,8 @@ function Answer({ place, profile, photo, city, onAdded, onWrong, onOpen }) {
         </div>
       )}
       <div className="actions">
-        {(v.tone !== 'yes' || v.conflict) && (
-          <details className="ask" open={v.conflict || v.aiOnly || v.status === 'unknown'}>
+        {(v.tone !== 'yes' || v.conflict || v.evidence === 'tagged') && (
+          <details className="ask">
             <summary>{t('Ask them before you go')}</summary>
             <div className="langs" role="group" aria-label={t('Message language')}>
               {LANGS.map((l) => (
@@ -295,7 +297,9 @@ function Answer({ place, profile, photo, city, onAdded, onWrong, onOpen }) {
             <p className="question" lang={lang}>{question}</p>
             <div className="ask-actions">
               <button onClick={copy}>{copied ? t('Copied') : t('Copy message')}</button>
-              {place.phone && <a className="button ghost" href={`tel:${place.phone.replace(/\s/g, '')}`}>{t('Call {phone}', { phone: place.phone })}</a>}
+              {place.phone
+                ? <a className="button ghost" href={`tel:${place.phone.replace(/\s/g, '')}`}>{t('Call {phone}', { phone: place.phone })}</a>
+                : <a className="button ghost" href={`https://www.google.com/search?q=${encodeURIComponent(place.name + (city?.name ? ` ${city.name}` : ''))}`} target="_blank" rel="noreferrer">{t('Find their number on Google')}</a>}
             </div>
           </details>
         )}

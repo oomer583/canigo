@@ -54,6 +54,16 @@ export function forProfile(records, profile) {
     out.title = 'Sources disagree'
     out.undated = true
   }
+  // How strong is the evidence behind this answer? A "yes" backed by a measured
+  // door width or step count is not the same as a bare wheelchair=yes tag, and
+  // the card should not let them look identical.
+  const hasMeasure = records.some((r) => !r.ai && (typeof r.doorWidthCm === 'number' || typeof r.steps === 'number'))
+  out.evidence =
+    base.status === 'unknown' || base.conflict ? 'none'
+      : base.headline?.ai ? 'photo'
+        : hasMeasure ? 'measured'
+          : base.headline?.detail ? 'described'
+            : 'tagged'
   if (!profile) return out
   // "Not wheelchair accessible" is the source's wording. For anyone who can't use steps, say it about them.
   if (out.tone === 'no' && base.status === 'no' && profile.steps === 0) out.title = "This entrance doesn't work for you"
@@ -98,6 +108,9 @@ export function forProfile(records, profile) {
   if (out.reasons.length === 0 && h && !h.ai && !h.detail && !out.conflict) {
     if (base.status === 'no') out.reasons.push({ key: '{source} marks this entrance as not accessible but does not say why. No step count or door width is recorded.', vars: { source: h.source } })
     else if (base.status === 'partial') out.reasons.push({ key: '{source} marks this entrance as partly accessible but does not say what that means. No step count or door width is recorded.', vars: { source: h.source } })
+    // A green answer must earn its colour too: say plainly when it rests on a yes/no
+    // tag with no measured door width or step count, instead of a bare "You can get in".
+    else if (base.status === 'yes' && out.evidence === 'tagged') out.reasons.push({ key: '{source} marks this entrance as accessible but records no door width or step count — a yes/no tag only. Ask them before you go if you are unsure.', vars: { source: h.source } })
   }
   return out
 }

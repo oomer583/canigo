@@ -110,3 +110,29 @@ describe('a red or yellow answer always says why', () => {
     expect(out.reasons.map((r) => r.key).some((k) => /does not say why/.test(k))).toBe(false)
   })
 })
+
+describe('a green answer shows how strong its evidence is', () => {
+  it('marks a bare wheelchair=yes tag as tagged and says so', () => {
+    const out = forProfile([r('yes')], wheelchair)
+    expect(out.tone).toBe('yes')
+    expect(out.evidence).toBe('tagged')
+    expect(out.reasons.some((x) => /a yes\/no tag only/.test(x.key))).toBe(true)
+  })
+
+  it('marks a measured door as measured and does not call it a tag', () => {
+    const out = forProfile([r('yes', { doorWidthCm: 85 })], wheelchair)
+    expect(out.evidence).toBe('measured')
+    expect(out.reasons.some((x) => /a yes\/no tag only/.test(x.key))).toBe(false)
+  })
+
+  it('treats a description (ramp, level entrance) as described, not a bare tag', () => {
+    const out = forProfile([r('yes', { detail: 'Ramp at the entrance' })], wheelchair)
+    expect(out.evidence).toBe('described')
+    expect(out.reasons.some((x) => /a yes\/no tag only/.test(x.key))).toBe(false)
+  })
+
+  it('does not label evidence when sources disagree or none has checked', () => {
+    expect(forProfile([r('yes'), r('no')], wheelchair).evidence).toBe('none')
+    expect(forProfile([r('unknown')], wheelchair).evidence).toBe('none')
+  })
+})
