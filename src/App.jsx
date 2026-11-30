@@ -37,12 +37,7 @@ function ProfilePicker({ current, onPick, onDemo, uiLang, onLang }) {
         <section className="intro">
           <LangPicker value={uiLang} onChange={onLang} />
           <h2>{t('Steps, ramps, door width: know before you go.')}</h2>
-          <p className="why">{t("Map apps only say whether a place suits a wheelchair. CanIGo compares steps and door width with what you need, and shows where every answer comes from.")}</p>
-          <ol>
-            <li>{t('Tell CanIGo how you get around.')}</li>
-            <li>{t('Pick your city.')}</li>
-            <li>{t('Search a place, or tap what you need. It tells you if the entrance works for you.')}</li>
-          </ol>
+          <p className="why">{t('Tell CanIGo how you move, and it shows which entrances work for you — with the source behind every answer.')}</p>
           <button className="button ghost" onClick={onDemo}>{t('Just looking? See an example in Amsterdam')}</button>
         </section>
       )}
