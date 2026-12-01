@@ -27,7 +27,7 @@ split:'Same place, same door: a cane user and a wheelchair user get different an
 cafe:'Tap a category: where you can get in, and what is unchecked.',
 sentence:'Or just type a sentence. It is turned into a search.',
 redwhy:'A red answer always says why, and whether the entrance was measured.',
-askphone:'Not measured? Copy a ready message in your language, or find their number.',
+askphone:'Not measured? Copy a ready message in your language, or search Google for their number.',
 nearme:'One tap lists places near you that you can get into. Location is never stored.',
 cities:'50 cities. Pick yours and its data stays on your phone.',
 };

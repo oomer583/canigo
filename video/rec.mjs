@@ -78,7 +78,7 @@ const S = {
     await click('button', 'No city'); await sleep(900); await click('button', 'Amsterdam'); await sleep(700)
     await type('input', 'Anne Frank Huis'); await click('button', 'Check'); await sleep(2500)
     await click('summary', 'Ask them'); await sleep(1500); await scroll(220, 900); await sleep(800)
-    for (const l of ['Türkçe', 'Azərbaycanca', 'Русский', 'English']) { await click('button', l, 200); await sleep(1100) }
+    for (const l of ['Turkish', 'Azerbaijani', 'Russian', 'English']) { await click('button', l, 200); await sleep(1100) }
     await sleep(800)
   },
   crutches: async ({ click, type, sleep, el }) => {

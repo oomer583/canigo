@@ -1,5 +1,5 @@
 import numpy as np, wave
-sr=44100; dur=160
+sr=44100; dur=180
 t=np.arange(int(sr*dur))/sr
 chords=[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]]
 out=np.zeros_like(t)
