@@ -9,9 +9,9 @@ CanIGo tells you whether you can get into a building, based on what *you* need: 
 
 Built for [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/) (General Track).
 
-![The same door, two answers: a cane user gets yellow, a wheelchair user gets red](docs/same-door.png)
+[![Watch the 2:43 demo video: the same door gives a cane user and a wheelchair user different answers](docs/demo-card.png)](https://www.youtube.com/watch?v=AT8qr7YzU-M)
 
-*Same door (Sixty 6, London), same OpenStreetMap record, two profiles, two answers.*
+*Demo video (2:43, no voice, captions). Same door, same OpenStreetMap record, two profiles, two answers.*
 
 **At a glance:** 50 cities as offline packs · 4 open sources merged (OpenStreetMap, accessibility.cloud, Overture Maps, Mapillary photos) · every answer shows its source and date · AI is only a hint and never decides · 84 automated tests · axe (WCAG 2.2 AA) finds no issues · English, Turkish, Azerbaijani, Russian.
 
