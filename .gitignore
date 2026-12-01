@@ -4,3 +4,10 @@ dist
 .env.local
 *.log
 clips/
+clips/
+explore/
+video/montage/seg/
+video/montage/*.png
+video/montage/*.wav
+video/montage/list.txt
+*.mp4

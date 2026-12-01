@@ -13,7 +13,9 @@ async function session(name, fn, opts = {}) {
     const u = r.url()
     if (u.endsWith('/api/understand')) {
       const q = JSON.parse(r.postData() || '{}').q || ''
-      const body = /pharmacy/i.test(q) ? { category: 'pharmacy', km: 2, name: null } : { category: null, km: null, name: q }
+      // Captured from the live API (canigo-three.vercel.app, 1 Dec 2026), same answers, same shape.
+      const model = '@cf/meta/llama-4-scout-17b-16e-instruct'
+      const body = /pharmacy/i.test(q) ? { category: 'pharmacy', km: 2, name: null, model } : { category: null, km: null, name: q, model }
       return r.respond({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
     }
     if (!u.startsWith('http://localhost')) return r.abort()
@@ -25,6 +27,8 @@ async function session(name, fn, opts = {}) {
     const css = '.leaflet-container,.map{display:none!important} #cur{position:fixed;z-index:99999;width:22px;height:22px;margin:-3px 0 0 -3px;pointer-events:none;transition:transform .12s} #cur svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))} .ripple{position:fixed;z-index:99998;width:16px;height:16px;margin:-8px;border-radius:50%;background:rgba(242,193,78,.55);pointer-events:none;animation:rp .6s ease-out forwards}@keyframes rp{to{transform:scale(4);opacity:0}}'
     addEventListener('DOMContentLoaded', () => {
       const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s)
+      // The local build has no accessibility.cloud token, so it shows a developer-only note that the live site never shows. Hide it in recordings.
+      new MutationObserver(() => document.querySelectorAll('p.warn').forEach((n) => { if (n.textContent.startsWith('Developer note')) n.style.display = 'none' })).observe(document.body, { childList: true, subtree: true })
       const c = document.createElement('div'); c.id = 'cur'; c.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'
       c.style.left = '600px'; c.style.top = '420px'; document.body.appendChild(c)
       addEventListener('mousemove', (e) => { c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px' }, true)
@@ -93,6 +97,28 @@ const S = {
     await click('button', 'No city'); await sleep(900); await click('button', 'Amsterdam'); await sleep(700)
     await type('input', 'find me a pharmacy within 2 km'); await sleep(300); await click('button', 'Check'); await sleep(3500); await scroll(250, 1500); await sleep(1200)
   },
+  // A red answer says why (and how strong the evidence is), then lists places nearby you can get into.
+  redwhy: async ({ click, type, sleep, scroll }) => {
+    await click('button', 'No city'); await sleep(900); await click('button', 'Amsterdam'); await sleep(700)
+    await type('input', 'Anne Frank Huis'); await click('button', 'Check'); await sleep(2800)
+    await scroll(260, 1400); await sleep(1500); await scroll(380, 1800); await sleep(1800)
+  },
+  // No phone number on record: "Ask them" still works, and offers a Google search instead of a call.
+  askphone: async ({ click, type, sleep, scroll }) => {
+    await click('button', 'No city'); await sleep(900); await click('button', 'Amsterdam'); await sleep(700)
+    await type('input', 'Lunchcafé Bozz'); await click('button', 'Check'); await sleep(2800)
+    await click('summary', 'Ask them'); await sleep(1500); await scroll(240, 1000); await sleep(2500)
+  },
+  // "Where can I go near me?" and the 50-city picker with search.
+  nearme: async ({ click, sleep, scroll }) => {
+    await click('button', 'No city'); await sleep(900); await click('button', 'Amsterdam'); await sleep(700)
+    await click('button', 'Where can I go near me?'); await sleep(3200); await scroll(420, 2200); await sleep(1500)
+  },
+  cities: async ({ p, click, type, sleep }) => {
+    await click('button', 'No city'); await sleep(900); await click('button', 'Amsterdam'); await sleep(900)
+    await click('button', 'Amsterdam · change'); await sleep(1400)
+    await type('input[placeholder="Search for your city"]', 'Ba'); await sleep(2200)
+  },
   languages: async ({ p, sleep, move }) => {
     await sleep(1200)
     const sel = await p.$('select'); const bx = await sel.boundingBox(); await move(bx.x + 60, bx.y + bx.height / 2); await sleep(400)
@@ -100,7 +126,7 @@ const S = {
   }
 }
 const walker = { id: 'walker' }, crutches = { id: 'crutches' }, manual = { id: 'manual' }
-const plan = { intro: null, ask: 'walker', crutches: 'crutches', wheelchair: 'manual', cafe: 'walker', sentence: 'walker', languages: null }
+const plan = { intro: null, ask: 'walker', crutches: 'crutches', wheelchair: 'manual', cafe: 'walker', sentence: 'walker', languages: null, redwhy: 'walker', askphone: 'walker', nearme: 'walker', cities: 'walker' }
 const profs = await import(new URL('../src/profiles.js', import.meta.url)).catch(() => null)
 for (const [k, prof] of Object.entries(plan)) {
   if (only && only !== k) continue
