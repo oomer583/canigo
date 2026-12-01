@@ -9,6 +9,12 @@ CanIGo tells you whether you can get into a building, based on what *you* need: 
 
 Built for [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/) (General Track).
 
+![The same door, two answers: a cane user gets yellow, a wheelchair user gets red](docs/same-door.png)
+
+*Same door (Sixty 6, London), same OpenStreetMap record, two profiles, two answers.*
+
+**At a glance:** 50 cities as offline packs · 4 open sources merged (OpenStreetMap, accessibility.cloud, Overture Maps, Mapillary photos) · every answer shows its source and date · AI is only a hint and never decides · 84 automated tests · axe (WCAG 2.2 AA) finds no issues · English, Turkish, Azerbaijani, Russian.
+
 ## Why
 
 I'm 15 and I walk with a four-wheeled walker. Map apps answer "can I get in?" with one word: a wheelchair icon, yes or no. It's for one kind of wheelchair and has no source. It doesn't say who checked, when, or how many steps there are. If you use a walker, crutches or a stroller, it tells you nothing.
@@ -83,7 +89,7 @@ video/rec.mjs             records real app sessions for the demo video
 npm install
 cp .env.example .env        # paste your accessibility.cloud app token into .env
 npm run dev
-npm test                    # 80 tests (Vitest)
+npm test                    # 84 tests (Vitest)
 ```
 
 Get a free accessibility.cloud token by creating an organization and an API client at [accessibility.cloud](https://www.accessibility.cloud). It is meant for browser use; keep it out of git anyway (`.env` is ignored).
@@ -137,6 +143,13 @@ What you cannot collect cannot leak, so CanIGo keeps as little as possible:
 
 If CanIGo ever needs accounts, it will ask only for an email, and never for health details, the kind of disability, or a home address.
 
+## Known limits
+
+- OpenStreetMap is incomplete in many places. Where nobody has recorded an entrance, CanIGo says *Not checked yet* instead of guessing, and offers a ready message to ask the place.
+- The AI photo reading can be wrong or see nothing. It is shown as a hint next to the photo, never as the answer.
+- Volunteer reports have no accounts, so abuse is limited by a rate limit and by hiding an entry after three "this is wrong" reports, not by identity. Place names are the only free text.
+- Answers cover the entrance only, not the inside of a building.
+
 ## Roadmap
 
 - [x] One answer per place, for your profile (door width, steps)
@@ -153,6 +166,7 @@ If CanIGo ever needs accounts, it will ask only for an email, and never for heal
 - [x] Visit counts with Cloudflare Web Analytics (no cookies); `?nostats=1` stops counting a test device
 - [x] 50 cities configured, with city search
 - [x] Copies on unofficial addresses say so and link to the official app
+- [ ] Indoor access after the door: accessible toilets, lifts, step-free routes inside
 - [ ] Panoramax photos as a second image source
 - [ ] Step-free transit stations from GTFS `wheelchair_boarding`
 - [ ] Volunteer reports reviewed by other volunteers
