@@ -45,6 +45,15 @@ export function setLanguage(id) {
   current = DICT[id] ? id : 'en'
 }
 
+// Language name in the interface language ("Turkish" while the app is English). Falls back to the native name.
+export function langName(id) {
+  try {
+    const n = new Intl.DisplayNames([current], { type: 'language' }).of(id)
+    if (n) return n.charAt(0).toLocaleUpperCase(current) + n.slice(1)
+  } catch { /* old browser */ }
+  return null
+}
+
 export function t(key, vars) {
   const text = DICT[current]?.[key] || DICT.en[key] || key
   return vars ? text.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m)) : text
@@ -113,6 +122,7 @@ export const DICT = {
     'Not measured: a yes/no tag only.': 'Ölçülmemiş: yalnızca bir evet/hayır etiketi.',
     '{source} marks this entrance as accessible but records no door width or step count — a yes/no tag only. Ask them before you go if you are unsure.': '{source} bu girişi erişilebilir işaretlemiş ama kapı genişliği ya da basamak sayısı kaydetmemiş — yalnızca bir evet/hayır etiketi. Emin değilsen gitmeden önce mekâna sor.',
     'Find their number on Google': 'Numarasını Google\'da bul',
+    'phone number': 'telefon numarası',
     'Tell CanIGo how you move, and it shows which entrances work for you — with the source behind every answer.': 'CanIGo\'ya nasıl hareket ettiğini söyle; hangi girişlerin sana uygun olduğunu her cevabın kaynağıyla gösterir.',
     'Message language': 'Mesaj dili',
     Copied: 'Kopyalandı',
@@ -261,6 +271,7 @@ export const DICT = {
     'Not measured: a yes/no tag only.': 'Ölçülməyib: yalnız bəli/xeyr etiketi.',
     '{source} marks this entrance as accessible but records no door width or step count — a yes/no tag only. Ask them before you go if you are unsure.': '{source} bu girişi əlçatan kimi işarələyir, amma qapı eni və ya pilləkən sayı qeyd etmir — yalnız bəli/xeyr etiketi. Əmin deyilsənsə, getməzdən əvvəl soruş.',
     'Find their number on Google': 'Nömrəsini Google\'da tap',
+    'phone number': 'telefon nömrəsi',
     'Tell CanIGo how you move, and it shows which entrances work for you — with the source behind every answer.': 'CanIGo\'ya necə hərəkət etdiyini de; hansı girişlərin sənə uyğun olduğunu hər cavabın mənbəyi ilə göstərir.',
     'Message language': 'Mesajın dili',
     Copied: 'Kopyalandı',
@@ -409,6 +420,7 @@ export const DICT = {
     'Not measured: a yes/no tag only.': 'Без измерений: только метка «да/нет».',
     '{source} marks this entrance as accessible but records no door width or step count — a yes/no tag only. Ask them before you go if you are unsure.': '{source} отмечает вход как доступный, но не указывает ширину двери или число ступеней — только метка «да/нет». Если не уверены, уточните перед выходом.',
     'Find their number on Google': 'Найти номер в Google',
+    'phone number': 'номер телефона',
     'Tell CanIGo how you move, and it shows which entrances work for you — with the source behind every answer.': 'Скажите CanIGo, как вы передвигаетесь, и он покажет, какие входы вам подходят — с источником к каждому ответу.',
     'Message language': 'Язык сообщения',
     Copied: 'Скопировано',

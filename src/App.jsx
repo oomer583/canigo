@@ -15,7 +15,7 @@ import { looksLikeSentence, understand } from './understand.js'
 import { volunteerNear, sendVolunteer, reportWrong } from './sources/volunteer.js'
 import { notCounted } from './stats.js'
 import { isOfficial, OFFICIAL_URL } from './official.js'
-import { t, UI_LANGS, loadLang, saveLang, setLanguage } from './i18n.js'
+import { t, langName, UI_LANGS, loadLang, saveLang, setLanguage } from './i18n.js'
 
 const COLORS = { yes: '#1f8a4c', partial: '#d99a12', no: '#c2352b', unknown: '#8a8f98' }
 const OSM_STATUS = { yes: 'yes', limited: 'partial', no: 'no' }
@@ -285,7 +285,7 @@ function Answer({ place, profile, photo, city, onAdded, onWrong, onOpen }) {
             <div className="langs" role="group" aria-label={t('Message language')}>
               {LANGS.map((l) => (
                 <button key={l.id} className={l.id === lang ? 'lang on' : 'lang'} onClick={() => { setLang(l.id); setCopied(false) }}>
-                  {l.label}
+                  {langName(l.id) || l.label}
                 </button>
               ))}
             </div>
@@ -294,7 +294,7 @@ function Answer({ place, profile, photo, city, onAdded, onWrong, onOpen }) {
               <button onClick={copy}>{copied ? t('Copied') : t('Copy message')}</button>
               {place.phone
                 ? <a className="button ghost" href={`tel:${place.phone.replace(/\s/g, '')}`}>{t('Call {phone}', { phone: place.phone })}</a>
-                : <a className="button ghost" href={`https://www.google.com/search?q=${encodeURIComponent(place.name + (city?.name ? ` ${city.name}` : ''))}`} target="_blank" rel="noreferrer">{t('Find their number on Google')}</a>}
+                : <a className="button ghost" href={`https://www.google.com/search?q=${encodeURIComponent(`${place.name}${city?.name ? ` ${city.name}` : ''} ${t('phone number')}`)}`} target="_blank" rel="noreferrer">{t('Find their number on Google')}</a>}
             </div>
           </details>
         )}
