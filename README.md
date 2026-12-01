@@ -5,7 +5,7 @@
 CanIGo tells you whether you can get into a building, based on what *you* need: how wide a door has to be for you, and how many steps you can manage. Every answer shows where it came from and how old it is. When sources disagree, it says so instead of guessing.
 
 - **Live:** [canigo-three.vercel.app](https://canigo-three.vercel.app). Tap **"See an example in Amsterdam"** to try it without setting anything up. This one address works worldwide, including Türkiye, Iran and Russia.
-<!-- - **Demo video:** add the YouTube link here -->
+- **Demo video:** [youtube.com/watch?v=AT8qr7YzU-M](https://www.youtube.com/watch?v=AT8qr7YzU-M) (2 minutes 43 seconds, no voice, captions)
 
 Built for [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/) (General Track).
 
