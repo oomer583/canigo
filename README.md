@@ -5,13 +5,13 @@
 CanIGo tells you whether you can get into a building, based on what *you* need: how wide a door has to be for you, and how many steps you can manage. Every answer shows where it came from and how old it is. When sources disagree, it says so instead of guessing.
 
 - **Live:** [canigo-three.vercel.app](https://canigo-three.vercel.app). Tap **"See an example in Amsterdam"** to try it without setting anything up. This one address works worldwide, including Türkiye, Iran and Russia.
-- **Demo video:** [youtube.com/watch?v=AT8qr7YzU-M](https://www.youtube.com/watch?v=AT8qr7YzU-M) (2 minutes 43 seconds, no voice, captions)
+- **Demo video:** [youtu.be/BFDf5ATFUeM](https://youtu.be/BFDf5ATFUeM) (2 minutes 41 seconds, no voice, captions)
 
 Built for [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/) (General Track).
 
-[![Watch the 2:43 demo video: the same door gives a cane user and a wheelchair user different answers](docs/demo-card.png)](https://www.youtube.com/watch?v=AT8qr7YzU-M)
+[![Watch the 2:41 demo video: the same door gives a cane user and a wheelchair user different answers](docs/demo-card.png)](https://youtu.be/BFDf5ATFUeM)
 
-*Demo video (2:43, no voice, captions). Same door, same OpenStreetMap record, two profiles, two answers.*
+*Demo video (2:41, no voice, captions). Same door, same OpenStreetMap record, two profiles, two answers.*
 
 **At a glance:** 50 cities as offline packs · 4 open sources merged (OpenStreetMap, accessibility.cloud, Overture Maps, Mapillary photos) · every answer shows its source and date · AI is only a hint and never decides · 84 automated tests · axe (WCAG 2.2 AA) finds no issues · English, Turkish, Azerbaijani, Russian.
 
