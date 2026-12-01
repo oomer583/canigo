@@ -9,7 +9,7 @@ CanIGo tells you whether you can get into a building, based on what *you* need: 
 
 Built for [Arbiter Hacks V1](https://arbiter-hacks-v1.devpost.com/) (General Track).
 
-[![Watch the 2:41 demo video: the same door gives a cane user and a wheelchair user different answers](docs/demo-card.png)](https://youtu.be/BFDf5ATFUeM)
+[![Watch the 2:41 CanIGo demo video on YouTube](docs/demo-card.png)](https://youtu.be/BFDf5ATFUeM)
 
 *Demo video (2:41, no voice, captions). Same door, same OpenStreetMap record, two profiles, two answers.*
 
