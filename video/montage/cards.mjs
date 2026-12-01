@@ -18,7 +18,7 @@ hood:`<div class="card"><h2>Under the hood</h2><ul>
 <li>AI only turns a typed sentence into a search, and reads a street photo for a hint.</li>
 <li>Every answer shows its source and date, and says measured or not measured.</li>
 <li>City data is saved on the phone, so it works offline. 84 automated tests cover the rules.</li></ul></div>`,
-end:`<div class="card dark"><h1>CanIGo</h1><p class="url">canigo-three.vercel.app</p><p class="sub">Free, no account, installs as an app on your phone.</p><p class="small">Data © OpenStreetMap contributors, accessibility.cloud, Overture Maps Foundation, volunteers. Photos: Mapillary (CC BY-SA).<br>Screens are real recordings of the live app, recorded offline: the base map is hidden, and the sentence search plays back a real AI response captured earlier.</p></div>`,
+end:`<div class="card dark"><h1>CanIGo</h1><p class="url">canigo-three.vercel.app</p><p class="sub" style="margin-top:0">Free, no account, installs as an app on your phone.</p><p class="small" style="font-size:38px;opacity:1;margin-top:50px">About these recordings: the screens are real recordings of the live app, made offline. The base map is hidden, street photos are not shown (they appear in the live app), and the sentence search plays back a real AI response captured earlier.</p><p class="small" style="font-size:34px;margin-top:30px">Data © OpenStreetMap contributors, accessibility.cloud, Overture Maps Foundation, volunteers. Photos: Mapillary (CC BY-SA).</p></div>`,
 };
 const caps={
 intro:'Open CanIGo and say how you get around. No sign-up.',
